@@ -1,6 +1,7 @@
 package com.example.myexpenses;
 
 import android.content.DialogInterface;
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Toast;
@@ -32,7 +33,11 @@ public class MainActivity extends AppCompatActivity {
         adapter = new CategoryAdapter(new CategoryAdapter.OnCategoryListener() {
             @Override
             public void onClick(CategoryTotal item) {
-                Toast.makeText(MainActivity.this, "التصنيف: " + item.name, Toast.LENGTH_SHORT).show();
+                Intent intent = new Intent(MainActivity.this, ExpensesActivity.class);
+                intent.putExtra(ExpensesActivity.EXTRA_CATEGORY_ID, item.id);
+                intent.putExtra(ExpensesActivity.EXTRA_CATEGORY_NAME, item.name);
+                intent.putExtra(ExpensesActivity.EXTRA_CATEGORY_BUDGET, item.budget);
+                startActivity(intent);
             }
 
             @Override
